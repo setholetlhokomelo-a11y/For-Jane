@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jane ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --paper: #fdfaf3; 
+            --accent: #d4a373; 
+            --heart: #e63946; 
+            --bg: #f2e9e4; 
+            --washi: rgba(212, 163, 115, 0.5);
+        }
+
+        body { 
+            margin: 0; background-color: var(--bg); font-family: 'Quicksand', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; overflow: hidden; 
+        }
+
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .hidden { display: none !important; }
+        
+        .card { 
+            background: var(--paper); padding: 40px 30px; border-radius: 2px; 
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.1); text-align: center; 
+            width: 85%; max-width: 400px; border: 1px solid #eee; 
+            position: relative; max-height: 80vh; overflow-y: auto;
+        }
+
+        .fade-in { animation: fadeInLift 0.6s ease-out forwards; }
+        @keyframes fadeInLift { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .washi-tape {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+            width: 100px; height: 30px; background: var(--washi); z-index: 10;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--heart); margin-bottom: 10px; font-size: 2.5rem; }
+        
+        .btn-group { display: flex; gap: 15px; justify-content: center; margin-top: 25px; }
+        button { 
+            padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; 
+            font-family: 'Quicksand', sans-serif; transition: 0.3s; 
+        }
+
+        .btn-yes { background: var(--heart); color: white; }
+        .btn-no { background: #bbb; color: white; }
+        .btn-return { background: var(--accent); color: white; margin-top: 20px; font-size: 0.8rem; width: 100%; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .menu-item { 
+            background: #fff; padding: 20px 10px; border: 1px solid #eee; 
+            cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center;
+        }
+        .menu-item:hover { transform: scale(1.05); border-color: var(--accent); }
+
+        .special-btn {
+            grid-column: span 2; background: linear-gradient(45deg, var(--heart), #ff758c);
+            color: white; padding: 15px; border-radius: 10px; cursor: pointer;
+            font-family: 'Dancing Script'; font-size: 1.5rem; margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
+        }
+
+        .gallery { display: flex; flex-direction: column; gap: 25px; }
+        .polaroid { background: white; padding: 10px 10px 15px 10px; box-shadow: 3px 3px 10px rgba(0,0,0,0.1); transform: rotate(-1deg); }
+        .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+        .polaroid img { width: 100%; height: auto; display: block; }
+        .caption { 
+            font-family: 'Caveat', cursive; font-size: 1.2rem; color: #444; 
+            margin-top: 10px; text-align: center; border-top: 1px solid #f0f0f0; padding-top: 5px;
+        }
+
+        /* Hug Animation */
+        .hug-animation-container {
+            display: flex; justify-content: center; align-items: center;
+            height: 120px; position: relative; margin: 20px 0;
+        }
+        .hug-heart { font-size: 50px; position: absolute; transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .left-h { left: 20%; transform: translateX(0); }
+        .right-h { right: 20%; transform: translateX(0); }
+        
+        .animate-hug .left-h { transform: translateX(70px); }
+        .animate-hug .right-h { transform: translateX(-70px); }
+        
+        .final-hug-icon { 
+            font-size: 70px; opacity: 0; transition: 0.8s; transform: scale(0);
+            position: absolute; z-index: 5;
+        }
+        .show-hug { opacity: 1 !important; transform: scale(1.3) !important; animation: pulse 2s infinite; }
+
+        @keyframes pulse { 0% { transform: scale(1.3); } 50% { transform: scale(1.4); } 100% { transform: scale(1.3); } }
+
+        .letter-text { text-align: left; line-height: 1.8; font-size: 1.05rem; white-space: pre-wrap; color: #444; }
+        .flower-info { font-style: italic; color: #555; margin-bottom: 15px; }
+
+        .floating-heart {
+            position: absolute; color: var(--heart); opacity: 0.6; font-size: 20px; animation: floatUp 4s linear infinite;
+        }
+        @keyframes floatUp { from { transform: translateY(100vh) rotate(0deg); opacity: 1; } to { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heart-container"></div>
+
+    <div id="screen-envelope" class="fade-in" onclick="showScreen('screen-question')">
+        <div style="width: 280px; height: 180px; background: #d4a373; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); cursor: pointer; margin: auto;">
+            <div style="position: absolute; top: 0; left: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 90px solid #bc8a5f;"></div>
+            <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-family: 'Dancing Script';">For Jane</div>
+            <div style="position: absolute; top: 15px; right: 15px; width: 40px; height: 50px; background: #fff; border: 2px dashed #e63946; display: flex; align-items: center; justify-content: center;">❤️</div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; color: #777;">Click to open your mail</p>
+    </div>
+
+    <div id="screen-question" class="card hidden">
+        <div class="washi-tape"></div>
+        <h1>Hello Love!</h1>
+        <p>Do you want to see your gift?</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="showScreen('screen-menu')">YES PLEASE</button>
+            <button class="btn-no" onclick="showScreen('screen-try-again')">NO THANKS</button>
+        </div>
+    </div>
+
+    <div id="screen-try-again" class="card hidden">
+        <h1>🥺</h1>
+        <p>I promise you'll like it... Try again?</p>
+        <button class="btn-yes" onclick="showScreen('screen-question')">OKAY, FINE!</button>
+    </div>
+
+    <div id="screen-menu" class="card hidden">
+        <div class="washi-tape" style="background: rgba(230, 57, 70, 0.3);"></div>
+        <h1>For You...</h1>
+        <div class="grid">
+            <div class="menu-item" onclick="showScreen('screen-memories')"><div class="icon">🖼️</div>Memories</div>
+            <div class="menu-item" onclick="showScreen('screen-flowers')"><div class="icon">💐</div>Flowers</div>
+            <div class="menu-item" onclick="showScreen('screen-music')"><div class="icon">🎵</div>Our Song</div>
+            <div class="menu-item" onclick="showScreen('screen-letter')"><div class="icon">✉️</div>Letter</div>
+            <div class="special-btn" onclick="showScreen('screen-vault')">✨ The Love Vault ✨</div>
+        </div>
+    </div>
+
+    <div id="screen-memories" class="card hidden">
+        <h1>Our Moments</h1>
+        <div class="gallery">
+            <div class="polaroid"><img src="https://i.postimg.cc/PrXvDLvF/IMG_20230915_WA0117.jpg"><div class="caption">Our first Taalu</div></div>
+            <div class="polaroid"><img src="https://i.postimg.cc/RVSJt3J8/IMG_20240610_WA0009.jpg"><div class="caption">The day we went painting at the orphanage</div></div>
+            <div class="polaroid"><img src="https://i.postimg.cc/7YHJzCJR/IMG_20240913_WA0044.jpg"><div class="caption">Our last Taalu</div></div>
+            <div class="polaroid"><img src="https://i.postimg.cc/X7jB5ZB1/IMG_20241008_WA0055.jpg"><div class="caption">The paint day, I still remember the tree with our prints, I hope they're still there</div></div>
+            <div class="polaroid"><img src="https://i.postimg.cc/VLf0tSbP/IMG_20241012_WA0023.jpg"><div class="caption">The ice rink place, you ought to be a pro by now</div></div>
+            <div class="polaroid"><img src="https://i.postimg.cc/rFVR4dtk/tmp_f7dcbeb0_0253_44e9_bba4_c8214f6dccb2.jpg"><div class="caption">Our first shared concert, it's still insane that you convinced me to do that</div></div>
+        </div>
+        <button class="btn-return" onclick="showScreen('screen-menu')">GO BACK</button>
+    </div>
+
+    <div id="screen-flowers" class="card hidden">
+        <h1>Pink Roses</h1>
+        <div style="font-size: 50px; margin: 15px 0;">🌹🌸🌹</div>
+        <p class="flower-info">"I wasn't sure which direction to go with in terms of flowers so I had to do some research. I learned a bunch of cool stuff about floriography and in the end I made a decision... I chose Pink roses, because the overarching theme of roses represents appreciation and gratitude, and I appreciate you and your presence in my life and I am very grateful to God that He put you in it."</p>
+        <button class="btn-return" onclick="showScreen('screen-menu')">GO BACK</button>
+    </div>
+
+    <div id="screen-music" class="card hidden">
+        <h1>Our Song</h1>
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6hYvw3LLTViP2mT4MpDNmT?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+        <button class="btn-return" onclick="showScreen('screen-menu')">GO BACK</button>
+    </div>
+
+    <div id="screen-letter" class="card hidden">
+        <h1>My Letter</h1>
+        <div class="letter-text">
+My dearest, Jane,
+
+Happy Anniversary! ...
+
+It is insane to think that it's been a year now, I still think back to that day sitting on th alcove the day before you left, I wanted to ask you to be my girlfriend that day but I kept biting my tongue and I just couldn't get my words out. The next day I made it even worse by just texting you instead of going to see you off. To be honest with you, at that point I was thinking you had had enough of me and the next year I was terrified to speak to you.(Yes you were right, I was hiding a little bit) But you didn't give up on me, you kept speaking to me and I was a bit dumbfounded. And I thought I had failed so I decided to just go with the flow, until I couldn't and we took a walk, and we talked and STILL I couldn't quite get my words right, but we stumbled through it and I asked, and for some insane reason that I will never know and never question.....You agreed, I was happy and confused at the same time, a bit scared too but I was confident that you'd help me find my feet, just like you always do.
+
+The time we spent together, although short was nothing short of amazing. ALA was by no means smooth sailing but it was made bearable by you, my co-captain helping me sail the rough seas of Printech high, there were highs and there were lows and through all of it you stuck by me, and for that I thank you, I will always be grateful for that, for you.
+I am very many kilometers away from you but that has not made me think of you any less, each waking moment, my head is filled with fond thoughts of you and gargantuan amounts of yearning to be with you
+To put it plainly...
+I miss you madly
+
+I don't know when I'll see you again but I really hope that it's soon
+But when I do, only one thing will have changed and that will be my love for you, it will have grown as it does each and every day
+
+I love you Jane and I always will
+Thank you for being you
+Thanky you for loving me
+Thank you for finding your way into my life
+And thank you for changing it for good
+
+I love you Buzz
+
+With all of the love in the known universe, Me
+        </div>
+        <button class="btn-return" onclick="showScreen('screen-menu')">GO BACK</button>
+    </div>
+
+    <div id="screen-vault" class="card hidden">
+        <div class="washi-tape"></div>
+        <h1>Our Promise</h1>
+        <div class="hug-animation-container" id="hug-zone">
+            <div class="hug-heart left-h">❤️</div>
+            <div class="hug-heart right-h">❤️</div>
+            <div class="final-hug-icon" id="final-hug">🫂</div>
+        </div>
+        <p id="vault-text">I may be kilometers away, but my heart is right there with you. Happy Anniversary, Buzz.</p>
+        <button class="btn-yes" id="hug-btn" onclick="startHug()">SEAL WITH A KISS 💋</button>
+        <button class="btn-return hidden" id="final-return" onclick="showScreen('screen-menu')">RETURN TO MENU</button>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('body > div:not(.heart-bg)').forEach(div => div.classList.add('hidden'));
+            const nextScreen = document.getElementById(screenId);
+            nextScreen.classList.remove('hidden');
+            nextScreen.classList.add('fade-in');
+            
+            // Auto-reset the Vault when entering
+            if(screenId === 'screen-vault') {
+                document.getElementById('hug-zone').classList.remove('animate-hug');
+                document.getElementById('final-hug').classList.remove('show-hug');
+                document.getElementById('hug-btn').classList.remove('hidden');
+                document.getElementById('final-return').classList.add('hidden');
+                document.getElementById('vault-text').innerText = "I may be kilometers away, but my heart is right there with you. Happy Anniversary, Buzz.";
+            }
+        }
+
+        function startHug() {
+            const zone = document.getElementById('hug-zone');
+            const hugIcon = document.getElementById('final-hug');
+            const btn = document.getElementById('hug-btn');
+            const returnBtn = document.getElementById('final-return');
+            const text = document.getElementById('vault-text');
+
+            zone.classList.add('animate-hug');
+            btn.classList.add('hidden');
+
+            setTimeout(() => {
+                hugIcon.classList.add('show-hug');
+                text.innerText = "Virtual Hug Sent! I love you so much, Jane.";
+                returnBtn.classList.remove('hidden');
+            }, 1200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('heart-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
